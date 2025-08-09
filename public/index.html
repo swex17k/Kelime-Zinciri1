@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kelime Zinciri Oyunu</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bungee+Shade&family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="login-container">
+        <h2>Takma Adını Gir</h2>
+        <form id="login-form">
+            <input type="text" id="username-input" placeholder="Örnek: Oyuncu1" required autocomplete="off">
+            <button type="submit">Oyuna Başla</button>
+        </form>
+    </div>
+    
+    <div id="lobby-container" style="display: none;">
+        <header>
+            <h1>Oda Seçimi</h1>
+        </header>
+        <main>
+            <div class="lobby-content">
+                <div class="lobby-options">
+                    <label for="max-lives-input">Can Sayısı:</label>
+                    <input type="number" id="max-lives-input" value="3" min="1" max="10">
+                    <label for="max-players-input">Maksimum Oyuncu:</label>
+                    <input type="number" id="max-players-input" value="10" min="2" max="20">
+                </div>
+                <button id="create-room-btn">Oda Oluştur</button>
+            </div>
+            <div id="active-rooms-container">
+                <h2>Aktif Odalar</h2>
+                <ul id="active-rooms">
+                    </ul>
+            </div>
+        </main>
+    </div>
+
+    <div id="game-container" style="display: none;">
+        <header>
+            <h1 id="room-id-display">Oda: ...</h1>
+            <div id="game-info">
+                <p>Sıra: <span id="current-player-name">...</span></p>
+                <p>Son Kelime: <span id="last-word">...</span></p>
+            </div>
+        </header>
+
+        <main>
+            <div id="player-section">
+                <h2>Oyuncular</h2>
+                <ul id="players"></ul>
+            </div>
+            
+            <div id="game-section">
+                <div id="chat-box">
+                    <ul id="messages"></ul>
+                </div>
+                <form id="word-form">
+                    <input type="text" id="word-input" autocomplete="off" placeholder="Kelime yaz..." />
+                    <button type="submit">Gönder</button>
+                </form>
+            </div>
+        </main>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="client.js"></script>
+</body>
+</html>
